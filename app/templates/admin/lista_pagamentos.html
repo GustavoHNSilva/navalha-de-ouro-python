@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Pagamentos — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Pagamentos</h1>
+  <nav><a href="{{ url_for('admin.painel') }}">Voltar ao painel</a></nav>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>ID</th><th>Agendamento</th><th>Valor</th><th>Método</th><th>Status</th><th>Data</th>
+    </tr>
+    {% for p in pagamentos %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>#{{ p.agendamento_id }}</td>
+      <td>R$ {{ "%.2f"|format(p.valor)|replace(".", ",") }}</td>
+      <td>{{ p.metodo }}</td>
+      <td>{{ p.status }}</td>
+      <td>{{ p.data_pagamento.strftime('%d/%m/%Y %H:%M') }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

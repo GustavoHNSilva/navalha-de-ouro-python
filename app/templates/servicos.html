@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Serviços — Navalha de Ouro{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <span class="page-label">O que oferecemos</span>
+    <h1>Nossos Serviços</h1>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Cuidado completo para o seu estilo</h2>
+      <p>Cada serviço é executado com técnica, precisão e produtos de qualidade premium.</p>
+    </div>
+    <div class="lista-servicos">
+      {% for s in servicos %}
+      <div class="servico reveal">
+        <h3>{{ s.nome }}</h3>
+        <p>Duração aproximada: {{ s.duracao_min }} minutos.</p>
+        <div class="servico-actions">
+          <span class="preco">R$ {{ "%.2f"|format(s.preco)|replace(".", ",") }}</span>
+          <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal" style="padding:10px 20px;font-size:.72rem;">Agendar</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:64px;" class="reveal">
+      <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal">Agendar um Serviço</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

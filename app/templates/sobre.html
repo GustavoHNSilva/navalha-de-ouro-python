@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sobre — Navalha de Ouro{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <span class="page-label">Nossa história</span>
+    <h1>Sobre Nós</h1>
+  </div>
+</div>
+
+<section class="sobre-page">
+  <div class="container">
+    <div class="sobre-intro">
+      <div class="reveal-left">
+        <span class="page-label">Quem somos</span>
+        <h2>Arte e tradição a serviço do seu estilo</h2>
+        <p class="lead">"Cada detalhe importa — do primeiro corte ao acabamento final."</p>
+        <p>Na Navalha de Ouro, combinamos técnicas tradicionais com tendências contemporâneas para oferecer o melhor para nossos clientes. Somos uma barbearia localizada no coração de São Paulo, com profissionais qualificados e apaixonados pelo que fazem.</p>
+        <p>Nosso compromisso é com a excelência no atendimento e a satisfação de cada cliente que passa pela nossa cadeira. Cada corte é tratado como uma obra de arte.</p>
+        <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal" style="margin-top:8px;">Agendar Agora</a>
+      </div>
+      <div class="reveal-right">
+        <div class="valores-grid">
+          <div class="valor-item">
+            <span class="v-icone">✂️</span>
+            <h4>Tradição</h4>
+            <p>Técnicas clássicas de barbearia aperfeiçoadas ao longo de décadas.</p>
+          </div>
+          <div class="valor-item">
+            <span class="v-icone">⭐</span>
+            <h4>Excelência</h4>
+            <p>Padrão premium em cada atendimento, sem exceção.</p>
+          </div>
+          <div class="valor-item">
+            <span class="v-icone">🤝</span>
+            <h4>Personalização</h4>
+            <p>Cada cliente é único. O estilo é seu, o cuidado é nosso.</p>
+          </div>
+          <div class="valor-item">
+            <span class="v-icone">🪒</span>
+            <h4>Precisão</h4>
+            <p>Atenção ao detalhe em cada linha e acabamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="equipe-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="page-label">Nossos profissionais</span>
+      <h2>A Equipe</h2>
+      <p>Barbeiros experientes e apaixonados pelo que fazem.</p>
+    </div>
+    <div class="equipe-grid">
+      <div class="membro reveal stagger-1">
+        <div class="membro-foto">✂️</div>
+        <h3>Carlos Oliveira</h3>
+        <span class="cargo">Barbeiro Sênior</span>
+        <p>Especialista em corte e barba com mais de 10 anos de experiência.</p>
+      </div>
+      <div class="membro reveal stagger-2">
+        <div class="membro-foto">💈</div>
+        <h3>Pedro Santos</h3>
+        <span class="cargo">Coloração & Estilo</span>
+        <p>Expert em coloração e tendências contemporâneas de barbearia.</p>
+      </div>
+      <div class="membro reveal stagger-3">
+        <div class="membro-foto">🪒</div>
+        <h3>Rafael Lima</h3>
+        <span class="cargo">Especialista em Navalhado</span>
+        <p>Mestre no uso da navalha com técnica tradicional portuguesa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

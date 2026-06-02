@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Meus Agendamentos — Navalha de Ouro{% endblock %}
+{% block content %}
+<section class="painel-page">
+  <div class="container">
+
+    <div class="painel-header reveal">
+      <div>
+        <p class="page-label" style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px;">Área do Cliente</p>
+        <h1>Meus Agendamentos</h1>
+        <p>Gerencie seus horários agendados</p>
+      </div>
+      <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal">+ Novo Agendamento</a>
+    </div>
+
+    <div class="painel-section reveal">
+      <h2>Agendamentos Pendentes</h2>
+
+      {% if not agendamentos %}
+        <div class="ag-vazio">
+          <p style="font-size:2.5rem;margin-bottom:16px;">✂️</p>
+          <p>Você não possui agendamentos pendentes.</p>
+          <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal" style="margin-top:16px;display:inline-block;">Agendar Agora</a>
+        </div>
+      {% else %}
+        <ul class="lista-agendamentos">
+          {% for ag in agendamentos %}
+          <li>
+            <div>
+              <span class="ag-servico">{{ ag.servico.nome }}</span>
+              <span class="ag-data" style="display:block;margin-top:4px;">
+                {{ ag.data_hora.strftime('%d/%m/%Y') }} às {{ ag.data_hora.strftime('%H:%M') }} — {{ ag.barbeiro.nome }}
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <span style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--ouro);border:1px solid rgba(201,148,58,.3);padding:4px 12px;border-radius:4px;">
+                {{ ag.status | capitalize }}
+              </span>
+              <form action="{{ url_for('cliente.meus_agendamentos') }}" method="post"
+                    onsubmit="return confirm('Confirmar cancelamento?');">
+                <input type="hidden" name="acao" value="cancelar">
+                <input type="hidden" name="id_agendamento" value="{{ ag.id }}">
+                <button type="submit" class="botao-secundario" style="padding:8px 18px;font-size:.7rem;">Cancelar</button>
+              </form>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Agendamentos — Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Agendamentos</h1>
+  <nav>
+    <a href="{{ url_for('admin.painel') }}">Voltar ao painel</a>
+  </nav>
+
+  <table border="1" cellpadding="5">
+    <tr>
+      <th>ID</th><th>Data/Hora</th><th>Cliente</th><th>Barbeiro</th>
+      <th>Serviço</th><th>Valor</th><th>Status</th><th>Pagamento</th><th>Ações</th>
+    </tr>
+    {% for ag in agendamentos %}
+    <tr>
+      <td>{{ ag.id }}</td>
+      <td>{{ ag.data_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>{{ ag.cliente.nome }}</td>
+      <td>{{ ag.barbeiro.nome }}</td>
+      <td>{{ ag.servico.nome }}</td>
+      <td>R$ {{ "%.2f"|format(ag.servico.preco)|replace(".", ",") }}</td>
+      <td>{{ ag.status }}</td>
+      <td>{{ ag.pagamento.status if ag.pagamento else 'sem registro' }}</td>
+      <td>
+        {% if ag.status == 'concluido' and not ag.pagamento %}
+        <form action="{{ url_for('admin.registrar_pagamento') }}" method="post" style="display:inline;">
+          <input type="hidden" name="agendamento_id" value="{{ ag.id }}">
+          <input type="hidden" name="valor" value="{{ ag.servico.preco }}">
+          <select name="metodo">
+            <option value="dinheiro">Dinheiro</option>
+            <option value="cartao">Cartão</option>
+            <option value="pix">Pix</option>
+          </select>
+          <button type="submit">Registrar pagamento</button>
+        </form>
+        {% else %}-{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

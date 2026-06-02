@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Contato — Navalha de Ouro{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <span class="page-label">Fale conosco</span>
+    <h1>Contato</h1>
+  </div>
+</div>
+
+<section class="contato-page">
+  <div class="container contato-grid">
+    <div class="info-contato reveal-left">
+      <span class="page-label">Onde estamos</span>
+      <h2>Informações</h2>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Endereço</h4>
+          <p>R. da Fonte, São Paulo — SP</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Telefone</h4>
+          <p>(11) 9XXXX-XXXX</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div>
+          <h4>E-mail</h4>
+          <p>contato@navalhaouro.com</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>Horários</h4>
+          <p>Seg–Sex: 9h às 20h<br>Sáb: 9h às 18h<br>Dom: Fechado</p>
+        </div>
+      </div>
+      <div class="mapa-wrap">
+        <div class="mapa-placeholder">
+          <span class="mapa-icon">🗺️</span>
+          <span>São Paulo, SP</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right" style="display:flex;flex-direction:column;gap:24px;padding-top:8px;">
+      <span class="page-label">Agende online</span>
+      <h2>Reserve seu horário</h2>
+      <p>Agende seu atendimento de forma rápida e prática pelo nosso sistema online. Escolha o serviço, o profissional e o horário que melhor se encaixa na sua agenda.</p>
+      <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal" style="align-self:flex-start;">Agendar Agora</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

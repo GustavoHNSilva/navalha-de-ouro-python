@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Meu Painel — Navalha de Ouro{% endblock %}
+{% block content %}
+<section class="painel-page">
+  <div class="container">
+    <div class="painel-header reveal">
+      <div>
+        <p class="page-label" style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px;">Área do Cliente</p>
+        <h1>Olá, {{ current_user.nome.split()[0] }}!</h1>
+        <p>Bem-vindo à sua área exclusiva.</p>
+      </div>
+      <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal">+ Novo Agendamento</a>
+    </div>
+    <div class="painel-section reveal">
+      <h2>O que deseja fazer?</h2>
+      <ul class="lista-agendamentos">
+        <li>
+          <div><span class="ag-servico">Agendar um serviço</span><span class="ag-data">Escolha data, profissional e horário</span></div>
+          <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal">Agendar</a>
+        </li>
+        <li>
+          <div><span class="ag-servico">Meus agendamentos</span><span class="ag-data">Visualize e cancele seus horários</span></div>
+          <a href="{{ url_for('cliente.meus_agendamentos') }}" class="botao-secundario">Ver</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

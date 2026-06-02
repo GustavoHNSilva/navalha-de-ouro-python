@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block title %}Agendar Horário — Navalha de Ouro{% endblock %}
+{% block content %}
+<section class="agendamento-page">
+  <div class="container">
+
+    <div style="margin-bottom:48px;" class="reveal">
+      <p class="page-label" style="font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--ouro);margin-bottom:8px;">Reserve o seu horário</p>
+      <h1>Agendar Horário</h1>
+      <p>Escolha o serviço, profissional e um horário disponível.</p>
+    </div>
+
+    <div class="agendamento-layout">
+
+      <!-- Formulário -->
+      <div class="form-wrapper reveal">
+        <form id="form-agendamento" action="{{ url_for('cliente.agendamento') }}" method="post">
+
+          <div class="form-group">
+            <label for="servico">Serviço</label>
+            <select name="servico" id="servico" required>
+              <option value="">Selecione um serviço...</option>
+              {% for s in servicos %}
+                <option value="{{ s.id }}" data-preco="{{ s.preco }}" data-duracao="{{ s.duracao_min }}">
+                  {{ s.nome }} — R$ {{ "%.2f"|format(s.preco)|replace(".", ",") }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="profissional">Profissional</label>
+            <select name="profissional" id="profissional" required>
+              <option value="">Selecione um profissional...</option>
+              {% for b in barbeiros %}
+                <option value="{{ b.id }}">{{ b.nome }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="data_agendamento">Data</label>
+              <input type="date" name="data_agendamento" id="data_agendamento"
+                     min="{{ hoje }}" required>
+            </div>
+            <div class="form-group">
+              <label for="hora_agendamento">Horário</label>
+              <input type="text" name="hora_agendamento" id="hora_agendamento"
+                     placeholder="Selecione data e profissional" readonly required
+                     style="cursor:pointer;">
+            </div>
+          </div>
+
+          <!-- Grade de horários -->
+          <div id="grade-horarios" style="display:none;margin-bottom:24px;">
+            <label style="margin-bottom:12px;display:block;">Horários disponíveis</label>
+            <div id="slots-container" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;"></div>
+            <p id="slots-msg" style="display:none;color:var(--texto);font-size:.9rem;margin-top:8px;"></p>
+          </div>
+
+          <button type="submit" class="botao-principal" id="btn-confirmar" style="width:100%;margin-top:8px;" disabled>
+            Confirmar Agendamento
+          </button>
+        </form>
+      </div>
+
+      <!-- Sidebar informativa -->
+      <aside class="agendamento-info reveal stagger-1">
+        <h3 style="margin-bottom:20px;">Funcionamento</h3>
+        <div class="horario-item"><span>Segunda a Sexta</span><span>9h – 20h</span></div>
+        <div class="horario-item"><span>Sábado</span><span>9h – 18h</span></div>
+        <div class="horario-item"><span>Domingo</span><span>Fechado</span></div>
+
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(201,148,58,.1);">
+          <h3 style="margin-bottom:16px;font-size:1rem;">Legenda</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:.85rem;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:32px;height:32px;border:1px solid rgba(201,148,58,.5);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--ouro);">09:00</span>
+              <span style="color:var(--texto);">Disponível</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:32px;height:32px;background:var(--grad-ouro);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--preto);font-weight:700;">09:00</span>
+              <span style="color:var(--texto);">Selecionado</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:32px;height:32px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;color:rgba(255,255,255,.2);text-decoration:line-through;">09:00</span>
+              <span style="color:var(--texto);">Indisponível</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="resumo-agendamento" style="display:none;margin-top:32px;padding-top:24px;border-top:1px solid rgba(201,148,58,.1);">
+          <h3 style="margin-bottom:16px;font-size:1rem;">Resumo</h3>
+          <div class="horario-item"><span>Serviço</span><span id="res-servico">—</span></div>
+          <div class="horario-item"><span>Profissional</span><span id="res-profissional">—</span></div>
+          <div class="horario-item"><span>Data</span><span id="res-data">—</span></div>
+          <div class="horario-item"><span>Horário</span><span id="res-hora">—</span></div>
+          <div class="horario-item" style="border:none;padding-top:12px;">
+            <span style="font-weight:600;color:var(--creme);">Total</span>
+            <span id="res-preco" style="font-size:1.1rem;">—</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+const inputData       = document.getElementById('data_agendamento');
+const selectBarbeiro  = document.getElementById('profissional');
+const selectServico   = document.getElementById('servico');
+const inputHora       = document.getElementById('hora_agendamento');
+const gradeDiv        = document.getElementById('grade-horarios');
+const slotsContainer  = document.getElementById('slots-container');
+const slotsMsg        = document.getElementById('slots-msg');
+const btnConfirmar    = document.getElementById('btn-confirmar');
+const resumoDiv       = document.getElementById('resumo-agendamento');
+
+let slotSelecionado = null;
+
+function atualizarResumo() {
+  const sOpt  = selectServico.options[selectServico.selectedIndex];
+  const bOpt  = selectBarbeiro.options[selectBarbeiro.selectedIndex];
+  const data  = inputData.value;
+  const hora  = inputHora.value;
+  if (!sOpt.value || !bOpt.value || !data || !hora) { resumoDiv.style.display='none'; return; }
+
+  document.getElementById('res-servico').textContent    = sOpt.text.split(' — ')[0];
+  document.getElementById('res-profissional').textContent = bOpt.text;
+  document.getElementById('res-data').textContent       = data.split('-').reverse().join('/');
+  document.getElementById('res-hora').textContent       = hora;
+  const preco = parseFloat(sOpt.dataset.preco);
+  document.getElementById('res-preco').textContent      = 'R$ ' + preco.toFixed(2).replace('.', ',');
+  resumoDiv.style.display = 'block';
+}
+
+async function carregarSlots() {
+  const data      = inputData.value;
+  const barbeiroId = selectBarbeiro.value;
+  if (!data || !barbeiroId) return;
+
+  gradeDiv.style.display = 'block';
+  slotsContainer.innerHTML = '<span style="color:var(--texto);font-size:.85rem;">Carregando...</span>';
+  slotsMsg.style.display = 'none';
+  inputHora.value = '';
+  slotSelecionado = null;
+  btnConfirmar.disabled = true;
+
+  try {
+    const res = await fetch(`/horarios_disponiveis?data=${data}&barbeiro_id=${barbeiroId}`);
+    const slots = await res.json();
+
+    slotsContainer.innerHTML = '';
+
+    if (!slots.length) {
+      slotsMsg.textContent = 'Sem horários para este dia.';
+      slotsMsg.style.display = 'block';
+      return;
+    }
+
+    const temDisponivel = slots.some(s => s.disponivel);
+    if (!temDisponivel) {
+      slotsMsg.textContent = 'Todos os horários estão ocupados neste dia.';
+      slotsMsg.style.display = 'block';
+    }
+
+    slots.forEach(slot => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = slot.hora;
+      btn.title = slot.disponivel ? 'Disponível' : slot.motivo;
+
+      if (slot.disponivel) {
+        btn.style.cssText = `
+          padding:8px 0; border-radius:4px; font-family:'Josefin Sans',sans-serif;
+          font-size:.72rem; letter-spacing:1.5px; cursor:pointer;
+          border:1px solid rgba(201,148,58,.5); background:transparent; color:var(--ouro);
+          transition:all .2s ease;
+        `;
+        btn.onmouseover = () => { if (slotSelecionado !== slot.hora) btn.style.background='rgba(201,148,58,.12)'; };
+        btn.onmouseout  = () => { if (slotSelecionado !== slot.hora) btn.style.background='transparent'; };
+        btn.onclick = () => {
+          // Desselecionar anterior
+          document.querySelectorAll('#slots-container button').forEach(b => {
+            if (b.dataset.disponivel === '1') {
+              b.style.background = 'transparent';
+              b.style.color = 'var(--ouro)';
+              b.style.borderColor = 'rgba(201,148,58,.5)';
+              b.style.fontWeight = '400';
+            }
+          });
+          // Selecionar atual
+          btn.style.background = 'var(--grad-ouro)';
+          btn.style.color = 'var(--preto)';
+          btn.style.fontWeight = '700';
+          btn.style.borderColor = 'transparent';
+          slotSelecionado = slot.hora;
+          inputHora.value = slot.hora;
+          btnConfirmar.disabled = false;
+          atualizarResumo();
+        };
+        btn.dataset.disponivel = '1';
+      } else {
+        btn.style.cssText = `
+          padding:8px 0; border-radius:4px; font-family:'Josefin Sans',sans-serif;
+          font-size:.72rem; letter-spacing:1.5px; cursor:not-allowed;
+          border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.03);
+          color:rgba(255,255,255,.2); text-decoration:line-through;
+        `;
+        btn.disabled = true;
+        btn.dataset.disponivel = '0';
+      }
+
+      slotsContainer.appendChild(btn);
+    });
+  } catch(e) {
+    slotsMsg.textContent = 'Erro ao carregar horários. Tente novamente.';
+    slotsMsg.style.display = 'block';
+  }
+}
+
+inputData.addEventListener('change', carregarSlots);
+selectBarbeiro.addEventListener('change', () => { inputHora.value = ''; slotSelecionado = null; btnConfirmar.disabled = true; carregarSlots(); });
+selectServico.addEventListener('change', atualizarResumo);
+</script>
+{% endblock %}

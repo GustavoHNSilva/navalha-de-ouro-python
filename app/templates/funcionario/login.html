@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Funcionário — Navalha de Ouro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Login — Área Interna</h1>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+        <div class="flash flash-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="post" class="form-agendamento">
+      <label>E-mail <input type="email" name="email" required></label>
+      <label>Senha <input type="password" name="senha" required></label>
+      <button type="submit" class="botao-principal">Entrar</button>
+    </form>
+    <p><a href="{{ url_for('cliente.index') }}">← Voltar ao site</a></p>
+  </main>
+</body>
+</html>

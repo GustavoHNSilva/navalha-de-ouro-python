@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Painel Admin — Navalha de Ouro{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Olá, {{ current_user.nome }} (Admin)</h1>
+  <nav>
+    <a href="{{ url_for('admin.painel') }}">Início</a> |
+    <a href="{{ url_for('admin.lista_agendamentos') }}">Agendamentos</a> |
+    <a href="{{ url_for('admin.lista_pagamentos') }}">Pagamentos</a> |
+    <a href="{{ url_for('funcionario.logout') }}">Sair</a>
+  </nav>
+  <p>Aqui você pode gerenciar a barbearia.</p>
+</div>
+{% endblock %}

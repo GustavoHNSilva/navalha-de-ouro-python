@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Cadastro — Navalha de Ouro{% endblock %}
+{% block content %}
+<section class="auth-page" style="align-items:flex-start;padding-top:80px;">
+  <div class="auth-box reveal" style="max-width:540px;">
+    <div class="auth-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Navalha de Ouro">
+      <h1>Navalha de Ouro</h1>
+      <small>Crie sua conta</small>
+    </div>
+    <form method="post">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" name="nome" required>
+        </div>
+        <div class="form-group">
+          <label>Sobrenome</label>
+          <input type="text" name="sobrenome" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data de Nascimento</label>
+          <input type="date" name="nascimento" required>
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" name="telefone" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" name="senha" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input type="password" name="senha_confirm" required minlength="8">
+        </div>
+      </div>
+      <button type="submit" class="botao-principal" style="width:100%;margin-top:8px;">Criar Conta</button>
+    </form>
+    <div class="auth-footer">
+      <p>Já tem conta? <a href="{{ url_for('cliente.login') }}">Entrar</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

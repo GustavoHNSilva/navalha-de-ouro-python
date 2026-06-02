@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Navalha de Ouro — Barbearia Premium{% endblock %}
+
+{% block content %}
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Desde 2010 em São Paulo</div>
+      <h1>Navalha de Ouro<em>Barbearia Premium</em></h1>
+      <p>Tradição, estilo e cuidado no coração de São Paulo. Corte, barba e atendimento personalizado para quem exige o melhor.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('cliente.agendamento') }}" class="botao-principal">Agendar Agora</a>
+        <a href="{{ url_for('cliente.servicos') }}" class="botao-secundario">Ver Serviços</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">15+</span>
+          <span class="stat-label">Anos de história</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Profissionais</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Clientes atendidos</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-deco">
+      <div class="hero-deco-frame">
+        <div class="deco-corner deco-corner-tl"></div>
+        <div class="deco-corner deco-corner-tr"></div>
+        <div class="deco-corner deco-corner-bl"></div>
+        <div class="deco-corner deco-corner-br"></div>
+        <div class="hero-deco-inner">
+          <div class="deco-ornament"><span>✂</span></div>
+          <div class="deco-line-top"></div>
+          <blockquote>"O corte certo transforma não apenas o visual, mas a confiança."</blockquote>
+          <div class="deco-divider"></div>
+          <cite>— Navalha de Ouro</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sobre Preview ── -->
+<section class="sobre-preview">
+  <div class="container sobre-preview-inner">
+    <div class="sobre-deco reveal-left">
+      <div class="sobre-deco-box">✂️</div>
+    </div>
+    <div class="sobre-content reveal-right">
+      <span class="page-label">Quem somos</span>
+      <h2>Arte e tradição a serviço do seu estilo</h2>
+      <p class="lead">"Cada detalhe importa — do primeiro corte ao acabamento final."</p>
+      <p>Na Navalha de Ouro, combinamos técnicas tradicionais com tendências contemporâneas para oferecer o melhor para nossos clientes. Atendimento personalizado e profissionais qualificados.</p>
+      <a href="{{ url_for('cliente.sobre') }}" class="botao-secundario">Saiba Mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Serviços Preview ── -->
+<section class="servicos-preview">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="page-label">O que oferecemos</span>
+      <h2>Serviços</h2>
+      <p>Cuidado completo com técnica e precisão em cada atendimento.</p>
+    </div>
+    <div class="cards">
+      <div class="card-servico reveal stagger-1">
+        <span class="icone">💈</span>
+        <h3>Corte Masculino</h3>
+        <p>Modelo, máquina ou navalha. Corte personalizado para o seu estilo.</p>
+        <span class="preco">R$ 60,00</span>
+      </div>
+      <div class="card-servico reveal stagger-2">
+        <span class="icone">🪒</span>
+        <h3>Barba</h3>
+        <p>Raspagem, acabamento e tratamento de pele com produtos premium.</p>
+        <span class="preco">R$ 40,00</span>
+      </div>
+      <div class="card-servico reveal stagger-3">
+        <span class="icone">✨</span>
+        <h3>Combo Corte + Barba</h3>
+        <p>Pacote completo com desconto e finalização caprichada.</p>
+        <span class="preco">R$ 90,00</span>
+      </div>
+    </div>
+    <div style="text-align:center;" class="reveal">
+      <a href="{{ url_for('cliente.servicos') }}" class="botao-secundario">Ver Todos os Serviços</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

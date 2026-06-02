@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login — Navalha de Ouro{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <div class="auth-box reveal">
+    <div class="auth-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Navalha de Ouro">
+      <h1>Navalha de Ouro</h1>
+      <small>Barbearia Premium</small>
+    </div>
+    <h2>Bem-vindo</h2>
+    <p class="auth-sub">Acesse sua conta para agendar</p>
+    <form method="post">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" id="senha" required>
+      </div>
+      <button type="submit" class="botao-principal" style="width:100%;margin-top:8px;">Entrar</button>
+    </form>
+    <div class="auth-footer">
+      <p>Não tem conta? <a href="{{ url_for('cliente.cadastro') }}">Cadastre-se</a></p>
+      <p style="margin-top:8px;">É funcionário? <a href="{{ url_for('funcionario.login') }}">Área interna</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

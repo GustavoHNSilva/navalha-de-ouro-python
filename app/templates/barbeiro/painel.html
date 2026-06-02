@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Painel do Barbeiro — Navalha de Ouro{% endblock %}
+{% block content %}
+<div class="container">
+  <h1>Olá, {{ current_user.nome }} ({{ current_user.tipo }})</h1>
+  <nav>
+    <a href="{{ url_for('barbeiro.painel') }}">Meus agendamentos</a> |
+    <a href="{{ url_for('funcionario.logout') }}">Sair</a>
+  </nav>
+
+  <h2>Meus agendamentos</h2>
+
+  {% if not agendamentos %}
+    <p>Você ainda não tem agendamentos.</p>
+  {% else %}
+    <table border="1" cellpadding="5" cellspacing="0">
+      <tr>
+        <th>ID</th><th>Data/Hora</th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Status</th><th>Ação</th>
+      </tr>
+      {% for ag in agendamentos %}
+      <tr>
+        <td>{{ ag.id }}</td>
+        <td>{{ ag.data_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td>{{ ag.cliente.nome }}</td>
+        <td>{{ ag.servico.nome }}</td>
+        <td>R$ {{ "%.2f"|format(ag.servico.preco)|replace(".", ",") }}</td>
+        <td>{{ ag.status }}</td>
+        <td>
+          {% if ag.status == 'agendado' %}
+          <form action="{{ url_for('barbeiro.concluir_atendimento') }}" method="post" style="display:inline;">
+            <input type="hidden" name="agendamento_id" value="{{ ag.id }}">
+            <button type="submit">Concluir atendimento</button>
+          </form>
+          {% elif ag.status == 'concluido' %}Concluído
+          {% elif ag.status == 'cancelado' %}Cancelado
+          {% else %}-{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</div>
+{% endblock %}
